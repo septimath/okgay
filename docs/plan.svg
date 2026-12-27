@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1250 1360" width="1250" height="1360" role="img" aria-labelledby="title desc" lang="ru">
+<title id="title">Охотничий домик. План игровой модели</title>
+<desc id="desc">Вход снизу через тамбур. Справа от круглого стола путь ведёт мимо гонга к технической нише и далее в авторскую. Показаны все шесть мест и дуги четырёх дверей.</desc>
+<defs>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse" x="11" y="35">
+    <path d="M0 40V0H40" fill="none" stroke="#ece9e0" stroke-width="1"/>
+  </pattern>
+  <g id="chair" stroke="#6d5139" stroke-width=".018">
+    <rect x="-.266" y="-.24" width=".532" height=".48" rx=".082" fill="#ecded1"/>
+    <path d="M-.246 .104 Q-.26 .23 -.155 .238 H.155 Q.26 .23 .246 .104" stroke="#865e48" stroke-width=".068" fill="none"/>
+  </g>
+  <g id="leaf">
+    <path d="M0 0H1.16 A1.16 1.16 0 0 0 .024 -1.16 Z" fill="#cc8b45" fill-opacity=".095"/>
+    <path d="M1.16 0 A1.16 1.16 0 0 0 .024 -1.16" stroke="#bf7130" stroke-width=".021" stroke-dasharray=".065 .044" fill="none"/>
+    <path d="M0 0H1.16" stroke="#bf7130" stroke-width=".022"/>
+    <path d="M0 0L.024 -1.16" stroke="#a75824" stroke-width=".062"/>
+    <circle r=".049" fill="#a75824"/>
+  </g>
+  <g id="seatPoint">
+    <circle r=".044" fill="#055e58"/>
+  </g>
+  <style>
+  text{font-family:Arial,Helvetica,sans-serif;fill:#203638}
+  .title{font: 48px Georgia,serif}
+  .dim{font-size:17px;fill:#546767}
+  .note{font-size:17px;fill:#52615f}
+  .small{font-size:15px;fill:#576663}
+  .cap{font-size:16px;font-weight:bold;letter-spacing:2.5px;fill:#925026}
+  .label{font-size:20px;font-weight:bold}
+  .number text{font-size:13px;font-weight:bold;fill:#68412d;text-anchor:middle;dominant-baseline:middle}
+  .door text{font-size:15px;font-weight:bold;fill:#944c23}
+  .light{stroke:#a3ada9;stroke-width:1.3;fill:none}
+  .rule{stroke:#bac8c3;stroke-width:1}
+  </style>
+</defs>
+<path d="M0 0H1250V1360H0Z" fill="#fcfbf7"/>
+<text x="62" y="68" class="title">Охотничий домик</text>
+<text x="1188" y="58" class="cap" text-anchor="end">НЕСКУЧНЫЙ САД   /   ЗИМНЯЯ ПРОГУЛКА</text>
+<path d="M62 93H1188" class="rule"/>
+<rect x="60" y="120" width="698" height="1160" rx="4" fill="url(#grid)"/>
+<g transform="translate(411 755) scale(80)">
+  <g fill="#f4efe4" stroke="#334d50" stroke-width=".126">
+    <rect x="-2.337" y="-7.137" width="4.674" height="4.074"/>
+    <rect x="-1.183" y="3.147" width="2.366" height="1.695"/>
+  </g>
+  <path d="M-1.52 -3.04H1.52M-1.096 3.15H1.096" stroke="#f4efe4" stroke-width=".26"/>
+  <circle r="3.41" fill="#f4efe4" stroke="#334d50" stroke-width=".18"/>
+  <path d="M-2.37 -4.98H2.37" stroke="#334d50" stroke-width=".12"/>
+  <path d="M-.59 -4.98H.59 M-.59 -3.39H.59 M-.59 3.39H.59 M-.59 4.85H.59" stroke="#f4efe4" stroke-width=".255"/>
+  <g fill="none" stroke="#6fa2b0" stroke-width=".075">
+    <path d="M2.348 -6.8V-5.55 M-1.178 3.76V4.53 M1.178 3.76V4.53"/>
+  </g>
+  <g fill="#c2cfcd" stroke="#446263" stroke-width=".023">
+    <rect x=".08" y="-7.05" width="2.14" height=".8" rx=".05"/>
+    <rect x="-2.286" y="-4.567" width=".651" height="1.258" rx=".03"/>
+    <rect x="1.7" y="-4.706" width=".578" height="1.426" rx=".03"/>
+    <rect x="2.726" y="-.624" width=".254" height="1.248" rx=".05"/>
+  </g>
+  <path d="M.798 -6.83h.704M1.16 -6.83v.127" stroke="#203638" stroke-width=".056"/>
+  <use xlink:href="#leaf" transform="translate(-.59 4.85) scale(1 -1)"/>
+  <use xlink:href="#leaf" transform="translate(-.59 3.38)"/>
+  <use xlink:href="#leaf" transform="translate(-.59 -3.38)"/>
+  <use xlink:href="#leaf" transform="translate(-.59 -4.98)"/>
+  <circle r="1.045" fill="#b7d0d0" stroke="#255658" stroke-width=".036"/>
+  <circle r=".656" fill="none" stroke="#659897" stroke-width=".014"/>
+  <circle r=".102" fill="#254f53"/>
+  <use xlink:href="#chair" transform="translate(1.15 -5.92)"/>
+  <use xlink:href="#chair" transform="rotate(30) translate(0 1.43)"/>
+  <use xlink:href="#chair" transform="rotate(90) translate(0 1.43)"/>
+  <use xlink:href="#chair" transform="rotate(150) translate(0 1.43)"/>
+  <use xlink:href="#chair" transform="rotate(210) translate(0 1.43)"/>
+  <use xlink:href="#chair" transform="rotate(270) translate(0 1.43)"/>
+  <use xlink:href="#chair" transform="rotate(330) translate(0 1.43)"/>
+  <path d="M0 6.34V2.23 A2.23 2.23 0 0 0 0 -2.23 V-5.8H.52" stroke="#078479" stroke-width=".055" stroke-dasharray=".105 .073" fill="none"/>
+  <path d="M-.079 4.06L0 3.904L.079 4.06ZM2.151 .08L2.23 -.076L2.309 .08ZM-.079 -4.09L0 -4.246L.079 -4.09Z" fill="#006a62"/>
+  <circle cx=".52" cy="-5.8" r=".084" fill="#078479"/>
+</g>
+<g class="number">
+  <text x="354" y="852">01</text>
+  <text x="300" y="755">02</text>
+  <text x="354" y="658">03</text>
+  <text x="468" y="658">04</text>
+  <text x="522" y="755">05</text>
+  <text x="468" y="852">06</text>
+</g>
+<path d="M219 175V143M603 175V143M219 152H358M464 152H603 M214 157l10 -10 M598 157l10 -10" class="light"/>
+<text x="411" y="158" class="dim" text-anchor="middle">4,80 м</text>
+<path d="M131 755V467M691 755V467 M131 476H219M603 476H691 M126 481l10 -10M686 481l10 -10" class="light" opacity=".68"/>
+<text x="174" y="459" class="dim" text-anchor="middle">Ø 7 м</text>
+<path d="M311 1148V1192M511 1148V1192M311 1181H391M431 1181H511M306 1186l10 -10M506 1186l10 -10" class="light"/>
+<text x="461" y="1174" class="dim">2,50 м</text>
+<g class="door">
+  <text x="473" y="1131">D1</text>
+  <text x="476" y="996">D2</text>
+  <text x="482" y="475">D3</text>
+  <text x="477" y="346">D4</text>
+</g>
+<text x="316" y="238" class="small" text-anchor="middle">Авторская</text>
+<text x="493" y="417" class="small" text-anchor="middle">Тех. ниша</text>
+<text x="411" y="794" class="small" text-anchor="middle">Ø 2,09</text>
+<text x="411" y="599" class="small" text-anchor="middle">Зал</text>
+<text x="454" y="1089" class="small" text-anchor="middle">Тамбур</text>
+<text x="435" y="1254" class="dim">От аллеи</text>
+<g transform="translate(799 165)">
+  <text x="0" y="0" class="cap">01   /   ПЛАН ИГРОВОЙ МОДЕЛИ</text>
+  <text x="0" y="48" class="label">Посадка и проходы</text>
+  <text x="0" y="81" class="note">В центре стола находится начало</text>
+  <text x="0" y="106" class="note">координат. Ось X идёт вправо,</text>
+  <text x="0" y="131" class="note">ось Z направлена вниз, к входу.</text>
+  <path d="M0 177H62" stroke="#078479" stroke-width="4" stroke-dasharray="8 6"/>
+  <text x="84" y="183" class="note">Один из путей в авторскую</text>
+  <path d="M0 226H62M0 226V207" stroke="#a75824" stroke-width="3" fill="none"/>
+  <text x="84" y="229" class="note">Петля и полотно двери</text>
+  <path d="M0 268H62" stroke="#6fa2b0" stroke-width="6"/>
+  <text x="84" y="274" class="note">Окно с видом на парк</text>
+  <path d="M0 310H390" class="rule"/>
+  <text x="0" y="356" class="cap">02   /   ДВЕРИ</text>
+  <text x="0" y="401" class="note">D1    Вход с дорожки</text>
+  <text x="388" y="401" class="dim" text-anchor="end">Z = +4,85</text>
+  <text x="0" y="439" class="note">D2    Вход в зал</text>
+  <text x="388" y="439" class="dim" text-anchor="end">Z = +3,38</text>
+  <text x="0" y="477" class="note">D3    Выход за кулисы</text>
+  <text x="388" y="477" class="dim" text-anchor="end">Z = −3,38</text>
+  <text x="0" y="515" class="note">D4    Вход в авторскую</text>
+  <text x="388" y="515" class="dim" text-anchor="end">Z = −4,98</text>
+  <text x="0" y="566" class="note">Проёмы 1,18 × 2,22 м. Петли слева</text>
+  <text x="0" y="592" class="note">по плану на X = −0,59 м. Радиус</text>
+  <text x="0" y="618" class="note">хода полотна 1,16 м, угол 88,8°.</text>
+  <path d="M0 659H390" class="rule"/>
+  <text x="0" y="703" class="cap">03   /   ОРИЕНТИРЫ</text>
+  <text x="0" y="749" class="note">От центра до кресел 1,43 м.</text>
+  <text x="0" y="777" class="note">За креслом 05 расположен гонг.</text>
+  <text x="0" y="805" class="note">Путь справа огибает стол по дуге</text>
+  <text x="0" y="833" class="note">радиусом 2,23 м. Занять кресло</text>
+  <text x="0" y="861" class="note">можно и с другой стороны зала.</text>
+  <text x="0" y="920" class="label">Масштаб</text>
+  <g transform="translate(0 944)">
+    <rect width="160" height="12" fill="#334d50"/>
+    <rect x="80" width="80" height="12" fill="#abb9b8"/>
+    <text y="38" class="small">0</text>
+    <text x="80" y="38" class="small" text-anchor="middle">1</text>
+    <text x="160" y="38" class="small" text-anchor="middle">2 м</text>
+  </g>
+  <text x="0" y="1042" class="small">Размеры относятся к виртуальной сцене.</text>
+  <text x="0" y="1066" class="small">Расположение тамбура, перегородок,</text>
+  <text x="0" y="1090" class="small">мебели и гонга выбрано для прогулки.</text>
+</g>
+<path d="M62 1301H1188" class="rule"/>
+<text x="62" y="1334" class="small">ОХОТНИЧИЙ ДОМИК    /    ПЛАН ПО ПОЛУ    /    1 ЕДИНИЦА МИРА = 1 МЕТР</text>
+</svg>
