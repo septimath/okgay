@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {surface} from './textures'
 
 export type Point = [number, number, number]
 export type Finish = 'lime' | 'enamel' | 'metal' | 'fabric' | 'snow' | 'glass' | 'bulb' | 'screen'
@@ -32,13 +33,13 @@ function grain(woven = false) {
 // Все неподвижные детали разделены на партии по материалу. Цвет задаётся
 // вершинам, поэтому несколько десятков оттенков не требуют отдельных вызовов.
 export function workshop(scene:T.Scene) {
-  const stone=grain(), weave=grain(true)
+  const stone=surface('stucco'), weave=grain(true)
   const materials = {
-    lime: new T.MeshStandardMaterial({vertexColors:true,map:stone,bumpMap:stone,bumpScale:.014,roughness:.93,roughnessMap:stone}),
+    lime: new T.MeshStandardMaterial({vertexColors:true,...stone,normalScale:new T.Vector2(.48,.48),roughness:.93}),
     fabric: new T.MeshStandardMaterial({vertexColors:true,map:weave,bumpMap:weave,bumpScale:.008,roughness:1}),
     enamel: new T.MeshStandardMaterial({vertexColors:true,metalness:.22,roughness:.43}),
     metal: new T.MeshStandardMaterial({vertexColors:true,metalness:.60,roughness:.29}),
-    snow: new T.MeshStandardMaterial({vertexColors:true,roughness:.84,bumpMap:stone,bumpScale:.012}),
+    snow: new T.MeshStandardMaterial({vertexColors:true,roughness:.84,...surface('snow'),normalScale:new T.Vector2(.25,.25)}),
     glass: new T.MeshStandardMaterial({vertexColors:true,transparent:true,depthWrite:false,opacity:.21,roughness:.12,metalness:.34,side:T.DoubleSide}),
     bulb: new T.MeshBasicMaterial({vertexColors:true,toneMapped:false}),
     screen: new T.MeshBasicMaterial({vertexColors:true,toneMapped:false})

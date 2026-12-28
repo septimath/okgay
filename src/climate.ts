@@ -10,14 +10,15 @@ const moments=[
   [540, 0x698bc0,0xffb69b,0xb7d1ff,2.28,1.05,.38],
   [780, 0x447cc2,0xe5f4ff,0xc9e3ff,2.89,1.4,.04],
   [910, 0x4465a3,0xffc494,0xbfd6ff,1.94,1.13,.22],
-  [980, 0x172950,0xc38d86,0x91baff,.53,.58,.96],
+  [980, 0x122656,0xd4947c,0x719be3,.44,.49,.92],
   [1050,0x101e3e,0x4d587c,0x84aaff,.23,.38,1],
-  [1350,0x080f27,0x374569,0x7192d8,.13,.26,1],
+  [1350,0x051026,0x22365c,0x4d72bd,.09,.23,1],
   [1440,0x0b132f,0x465378,0x7998dd,.17,.29,1]]
 function particles(scene:T.Scene,lights:T.Vector3[]){
-  const total=26000
+  const total=42000
   const geo=new T.BufferGeometry()
-  const seeds=Float32Array.from({length:total*3},()=>Math.random())
+  let rand=349901
+  const seeds=Float32Array.from({length:total*3},()=>((rand=Math.imul(rand,1664525)+1013904223)>>>0)/4294967296)
   geo.setAttribute('position',new T.BufferAttribute(seeds,3))
   const uniforms={eye:{value:new V()},t:{value:0},drift:{value:new T.Vector2()},pixels:{value:720},night:{value:0},lamps:{value:lights.slice(0,5)}}
   const material=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms,
@@ -28,7 +29,7 @@ function particles(scene:T.Scene,lights:T.Vector3[]){
     varying float intensity,warmth;
     void main(){
       float seed=fract(position.x*17.2+position.z*35.1);
-      float s=.58+seed*.77;
+      float s=.71+seed*.92;
       float sway=sin(position.y*58.+t*(.51+position.x));
       vec3 p=position*vec3(34.,16.,34.);
       p.xz+=drift*(.76+.47*seed)+vec2(sway,cos(t*.87+seed*25.))*.31;
@@ -43,9 +44,10 @@ function particles(scene:T.Scene,lights:T.Vector3[]){
       warmth=0.;
       for(int i=0;i<5;i++)warmth=max(warmth,1.-smoothstep(.35,4.6,distance(p,lamps[i])));
       warmth*=night;
-      intensity*=.46+seed*.35-.29*night+warmth*.6;
+      warmth=max(warmth,(1.-smoothstep(.48,3.4,distance(p,vec3(0.,1.93,5.1))))*night);
+      intensity*=.57+seed*.31-.11*night+warmth*.52;
       gl_Position=projectionMatrix*view;
-      gl_PointSize=clamp(pixels*.011*s/max(-view.z,.15),1.3,12.);
+      gl_PointSize=clamp(pixels*.016*s/max(-view.z,.15),1.74,12.);
     }`,
     fragmentShader:`
     varying float intensity,warmth;
@@ -59,7 +61,7 @@ function particles(scene:T.Scene,lights:T.Vector3[]){
     uniforms.t.value+=dt
     uniforms.drift.value.x+=Math.sin(angle)*wind*dt*4.4
     uniforms.drift.value.y+=Math.cos(angle)*wind*dt*4.4
-    geo.setDrawRange(0,Math.floor([8900,15000,21200,total][q]*snow))
+    geo.setDrawRange(0,Math.floor([14800,25800,35000,total][q]*snow))
   }}
 }
 
@@ -80,7 +82,7 @@ export function climate(scene:T.Scene,renderer:T.WebGLRenderer,lamps:T.Vector3[]
       void main(){
         vec3 d=normalize(dir);
         float mu=max(0.,dot(d,sunDir));
-        vec3 c=mix(edge,zenith,1.-exp(-max(d.y,0.)*5.7));
+        vec3 c=mix(edge,zenith,1.-exp(-max(d.y,0.)*10.));
         c+=vec3(1.,.66,.36)*strength*(pow(mu,28.)*.25+pow(mu,820.)*.44+smoothstep(.99992,.99996,mu)*3.);
         gl_FragColor=vec4(c,1.);
         #include <tonemapping_fragment>
@@ -116,11 +118,11 @@ export function climate(scene:T.Scene,renderer:T.WebGLRenderer,lamps:T.Vector3[]
     color(hemi.color,3)
     hemi.intensity=value(5)+a.cloud*.23
     sun.position.copy(sky.sunDir.value).multiplyScalar(47)
-    sun.color.setHex(0xffd4a3).lerp(temp.setHex(0x91afff),a.night)
+    sun.color.setHex(0xffd4a3).lerp(temp.setHex(0x6196ff),a.night)
     sun.intensity=value(4)*(1-a.cloud*.74)
-    scene.environmentIntensity=.32*a.indoor+(.23-.16*a.night)*(1-a.indoor)
-    fog.color.copy(sky.edge.value).lerp(sky.zenith.value,.46)
-    fog.density=.012+.035*a.fog+.016*a.snow
+    scene.environmentIntensity=.32*a.indoor+(.2-.17*a.night)*(1-a.indoor)
+    fog.color.copy(sky.edge.value).lerp(sky.zenith.value,.54+.35*a.night)
+    fog.density=.017+.031*a.fog+.011*a.snow
     renderer.toneMappingExposure=(1.18+.18*a.night-.1*a.indoor)*s.brightness*.01
     const u=snow.uniforms
     u.eye.value.copy(camera.position);u.night.value=a.night;u.pixels.value=renderer.domElement.height

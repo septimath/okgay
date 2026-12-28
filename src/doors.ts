@@ -25,16 +25,15 @@ export function buildDoors(scene:T.Scene,colliders:Segment[]){
       cyl(p,ink,1.065,.977,side*.073,.011,.009).rotation.x=1.57
     }
     bake(p)
-    const d={p,i,t:0,target:0,stalled:false,
+    return {p,i,t:0,target:0,stalled:false,
       update(dt:number,player:Point){
-        if(d.t===d.target)return
-        const next=d.t+Math.sign(d.target-d.t)*Math.min(dt*1.42,Math.abs(d.target-d.t))
+        if(this.t===this.target){this.stalled=false;return}
+        const next=this.t+Math.sign(this.target-this.t)*Math.min(dt*1.42,Math.abs(this.target-this.t))
         const l=leaf(i,next)
-        d.stalled=gap(player.x,player.z,l)<.249&&gap(player.x,player.z,l)<gap(player.x,player.z,colliders[i])
-        if(d.stalled)return
-        d.t=next;colliders[i]=l
-        p.rotation.y=(i?1:-1)*d.t*1.55
+        this.stalled=gap(player.x,player.z,l)<.249&&gap(player.x,player.z,l)<gap(player.x,player.z,colliders[i])
+        if(this.stalled)return
+        this.t=next;colliders[i]=l
+        p.rotation.y=(i?1:-1)*this.t*1.55
       }}
-    return d
   })
 }

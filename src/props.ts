@@ -113,7 +113,7 @@ export function buildOffice(scene:T.Scene){
     renderer.setRenderTarget(rt);renderer.render(scene,camera);renderer.setRenderTarget(null)
     mirror.visible=v;panel.visible=true
   }
-  return {room,monitor}
+  return {room,chair,monitor}
 }
 
 export const gongSpot={x:2.09,z:0,yaw:-Math.PI/2}
@@ -146,7 +146,7 @@ export function buildGong(scene:T.Scene){
   ball(stick,leather,0,.302,0,.066,.074,.066)
   ring(stick,redFelt,0,.302,0,.065,.006).rotation.x=pi/2
   bake(stick)
-  const rest=new V(.513,1.133,.137),strike=new V(.022,1.113,.433),up=new V(.295,1.064,.486)
+  const rest=new V(.513,1.133,.173),strike=new V(.022,1.114,.435),up=new V(.295,1.064,.486)
   const hand=new V()
   function animate(t:number,elapsed:number){
     pivot.rotation.x=elapsed<0?0:.068*Math.sin(elapsed*25)*Math.exp(-elapsed*3.6)

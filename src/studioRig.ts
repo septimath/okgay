@@ -1,10 +1,11 @@
 import * as T from 'three'
+import {surface} from './textures'
 import { ball, box, cable, group, material, mesh, paint, ring, rod, tau, xyz, type V } from './studioMesh'
 
 const dark = material(0x191920,.44,.34)
 const brass = material(0xe7b36f,.24,.73)
 const nickel = material(0xc9d8e5,.24,.8)
-const velvet = material(0x31223a,.88)
+const velvet = material(0x211924,.95)
 const berry = material(0xa9132a,.2,.37)
 const fir = material(0x194333,.83)
 const spark = new T.MeshBasicMaterial({color:new T.Color(6.2,3.08,1.1)})
@@ -14,17 +15,8 @@ const crystal = material(0xe6d2bd,.13,.55)
 function velvetPanels(model:T.Group) {
   // Weave normal uses its own linear texture, independent of the vertex-baked
   // shadow in each pleat. Indexing faces inward avoids an extra backside pass.
-  const nap = paint(128,128, c => {
-    for(let i=0;i<128;i++) for(let j=0;j<128;j++){
-      const v = Math.round(118+39*Math.cos(i*94+j*917)+24*Math.sin(j*215))
-      c.fillStyle='rgb('+v+','+v+','+v+')'
-      c.fillRect(i,j,1,1)
-    }
-  })
-  nap.colorSpace = T.NoColorSpace
-  nap.wrapS = nap.wrapT = T.RepeatWrapping
-  velvet.bumpMap=nap
-  velvet.bumpScale=.0009
+  Object.assign(velvet,surface('fabric'))
+  velvet.normalScale.set(.26,.26)
   velvet.vertexColors=true
   const hem = material(0x281c29,.78)
   for(const side of [0,Math.PI]){
@@ -37,13 +29,13 @@ function velvetPanels(model:T.Group) {
       const phase = tau*(33*u+.036*Math.sin(u*66+v*3)+.042*Math.sin(u*42+v*2))
       const a = side+.223 + u*(Math.PI-.446)
       const wave = Math.cos(phase)
-      const radius = 3.215 + .058*wave + .014*Math.cos(phase*2.07) + .009*Math.cos(u*17+v)
+      const radius = 3.215 + .077*wave + .014*Math.cos(phase*2.07) + .009*Math.cos(u*17+v)
       const y = .023 + v*3.1 + (1-v)*(.009*wave+.008*Math.sin(u*65))
       const at=xyz(a,radius,y)
       pos.setXYZ(i,...at)
       uv.setXY(i,u*32,v*12)
       const wash = Math.pow(Math.max(0, Math.sin(8*a)),6) * (1-v)*1.4
-      const shade = (.82-.46*wave)*(.85-.21*Math.cos(v*tau))
+      const shade = (.82-.58*wave)*(.85-.21*Math.cos(v*tau))
       tints.push(shade+wash,shade+wash*.48,shade+wash*.37)
       if(v===0) edge.push(at)
     }

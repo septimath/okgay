@@ -88,6 +88,8 @@ function portrait(g:T.Group){
   const whites=mat(0xd5b99d,.66)
   cyl(g,skin,0,-.126,0,.058,.104,.064,18)
   tailor(g,skin,[[-.119,.019,.033,-.024],[-.101,.049,.065,-.019],[-.055,.073,.079,-.009],[-.018,.081,.085,-.007],[.026,.083,.088],[.075,.076,.084],[.102,.04,.049]])
+  // Hair peeking out behind the cuff, at the nape.
+  ball(g,stubble,0,.002,.035,.084,.084,.066)
   ball(g,skin,0,-.025,-.091,.014,.028,.016)
   ball(g,skin,0,-.04,-.1,.017,.012,.015)
   for(const s of [-1,1]){
@@ -181,9 +183,19 @@ export function createAvatar(scene:T.Scene){
   const limbs=[-1,1].map(s=>({s,...makeLeg(root),...makeArm(root,s)}))
   const start=new V(),end=new V(),pole=new V()
   const mix=T.MathUtils.lerp
-  function update(time:number,phase:number,moving:number,sitting:number,hand:T.Vector3|null,look:number) {
+  const footPoint=new V()
+  const hem=group(root)
+  tailor(hem,wool,[[0,.229,.159],[.013,.227,.158],[.144,.199,.136],[.218,.19,.134]])
+  tailor(hem,trim,[[.008,.23,.16],[.013,.229,.16]])
+  hem.position.y=.712
+  const delta=[0,0]
+  function update(time:number,phase:number,moving:number,sitting:number,hand:T.Vector3|null,look:number,travel=0,ground?:(x:number,z:number)=>number) {
     const sit=sitting
     const walk=moving*(1-sit)
+    hem.position.y=.717-.01*Math.cos(phase*2)*walk-.187*sit
+    hem.scale.y=1-.963*sit
+    hem.rotation.z=.035*walk*Math.cos(phase)
+    hem.rotation.x=-.041*walk
     const shift=Math.sin(phase)*.022*walk
     const breath=.0032*Math.sin(2.1*time)*(1-moving)
     const hips=mix(.924-.021*Math.cos(2*phase)*walk,.563,sit)
@@ -200,19 +212,26 @@ export function createAvatar(scene:T.Scene){
       const advance=cycle<1 ? cycle-.5 : .5+swing-2*swing*swing*(3-2*swing)
       start.set(.097*s+shift,hips,0)
       end.set(s*(.105+.024*sit),.104+lift*.108*walk,.60*advance*walk-.422*sit)
+      const a=end.x,forward=end.z
+      end.x=Math.cos(travel)*a+Math.sin(travel)*forward
+      end.z=Math.cos(travel)*forward-Math.sin(travel)*a
+      footPoint.copy(end).applyQuaternion(root.quaternion).add(root.position)
+      const k=s>0?1:0
+      delta[k]=ground?T.MathUtils.clamp(ground(footPoint.x,footPoint.z)-root.position.y,-.15,.17):0
+      end.y+=delta[k]
       const legLength=mix(.414,.43,sit)
       bend(thigh,calf,start,end,pole.set(.024*s,0,-1),legLength,legLength,.89)
       thigh.scale.z=1-.32*sit
       shoe.position.copy(end)
-      shoe.rotation.set(-lift*.28*walk,-s*.081,0)
+      shoe.rotation.set(-lift*.28*walk,-s*.081+travel*.26,0)
       start.set(.214*s,.476,0).multiply(torso.scale).applyQuaternion(torso.quaternion).add(torso.position)
       if(s>0 && hand) {
         root.worldToLocal(end.copy(hand))
       }else{
-        end.set(s*mix(.263,.197,sit)+shift,mix(hips-.155,.833,sit)+.047*walk,
+        end.set(s*mix(.263,.198,sit)+shift,mix(hips-.155,.833,sit)+.047*walk,
           mix(-.066-.232*s*Math.cos(phase)*walk,-.519,sit))
       }
-      bend(upper,lower,start,end,pole.set(s*(.46+.24*sit),-.74+.95*sit,.97),.32,.347,.753)
+      bend(upper,lower,start,end,pole.set(s*(.46-.25*sit),-.74-.62*sit,.97-.72*sit),.32,.347,.753)
       glove.position.copy(end)
       glove.quaternion.copy(lower.quaternion)
       if(sit>0)glove.rotateY(sit*s*1.32)

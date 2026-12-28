@@ -44,9 +44,9 @@ export class Bundle{
     this.vertex(p.clone().addScaledVector(up,h),up,c,.5,.5)
     for(let i=0;i<6;i++){
       const a=i*TAU/6, dir=new V(sin(a),0,cos(a))
-      this.vertex(p.clone().addScaledVector(dir,r*.77).addScaledVector(up,h*.68),
-        dir.clone().addScaledVector(up,.72).normalize(),c,sin(a),cos(a))
-      this.vertex(p.clone().addScaledVector(dir,r).addScaledVector(up,-h*.55),dir,c,0,0)
+      this.vertex(p.clone().addScaledVector(dir,r*.7).addScaledVector(up,h*.45),
+        dir.clone().addScaledVector(up,1.58).normalize(),c,sin(a),cos(a))
+      this.vertex(p.clone().addScaledVector(dir,r).addScaledVector(up,-h*.55),dir.clone().addScaledVector(up,.75).normalize(),c,0,0)
       const m=k+1+2*i,n=k+1+2*((i+1)%6)
       this.indices.push(k,m,n,m,m+1,n,n,m+1,n+1)
     }
@@ -154,7 +154,7 @@ export function createTrees(parent:T.Group,forest:Tree[],height:Height){
       }else if(depth===0&&i===steps-1){
         const d=dir.clone().addScaledVector(up,.27).normalize()
         const a=rng()*PI
-        const size=(1.12+rng())*(detail===0?1.64:1.0)
+        const size=(1.12+rng())*(detail===0?1.78:1.24)
         spray(twigs,q,d,size,a,distant)
         if(detail>0)spray(twigs,q,d,size*.87,a+1.48,distant)
       }
@@ -204,22 +204,22 @@ export function createTrees(parent:T.Group,forest:Tree[],height:Height){
     }
     spray(twigs,p,up,2.38,az,distant)
   }
-  for(let j=0;j<580;j++){
+  for(let j=0;j<920;j++){
     const az=rng()*TAU,len=1+rng()**1.18*1.2
     const x=sin(az)*37*len,z=cos(az)*47*len
     const a=new V(x,height(x,z)-.28,z)
-    const b=a.clone().add(new V(rng()-.5,3.67+rng()*3,rng()-.5))
+    const b=a.clone().add(new V(rng()-.5,4.5+rng()*5.4,rng()-.5))
     const c=distant.clone().multiplyScalar(.78+rng()*.53)
     bark.pipe(a,b,.085+rng()*.27,.094,c,4)
     spray(far,b,up,10+rng()*10,-az,c)
     spray(far,b,up,9+rng()*7,-az+1.45,c)
   }
-  const trunkMat=new T.MeshStandardMaterial({vertexColors:true,...materialMaps(true),roughness:1,normalScale:new T.Vector2(.51,.51)})
+  const trunkMat=new T.MeshStandardMaterial({vertexColors:true,...materialMaps(true),roughness:1,normalScale:new T.Vector2(.79,.79)})
   bark.mesh(trunkMat,parent,'Стволы, развилки и открытые корни',true,true)
   cap.mesh(new T.MeshStandardMaterial({vertexColors:true}),parent,'Снег на развилках',false,true)
   const atlas=sprayMap()
   const time={value:0},wind={value:0}
-  const twigMat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,map:atlas,alphaTest:.26})
+  const twigMat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,map:atlas,alphaTest:.16,alphaToCoverage:true})
   twigMat.onBeforeCompile=shader=>{
     shader.uniforms.t=time
     shader.uniforms.windPower=wind
@@ -234,6 +234,6 @@ export function createTrees(parent:T.Group,forest:Tree[],height:Height){
     time.value=elapsed
     wind.value=power
     const limit=quality===0?.41:quality===1?.67:1
-    farMesh.geometry.setDrawRange(0,Math.floor(limit*580)*12)
+    farMesh.geometry.setDrawRange(0,Math.floor(limit*920)*12)
   }
 }

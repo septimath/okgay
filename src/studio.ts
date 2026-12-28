@@ -21,16 +21,16 @@ export function createStudio(scene:T.Scene) {
   const root = group(scene)
   root.name = 'Съёмочный зал'
   const model = new T.Group()
-  const seats = buildTable(model)
+  const {seats,seats3d} = buildTable(model,root)
   buildRig(model)
   batch(model,root)
   const mirror = reflector(root,1.026,.76,false)
   const ceiling = reflector(root,1.757,3.289,true)
 
   // Keep the light count constant when the studio mesh is culled from the street.
-  const key = new T.PointLight(0xfff1db,10.2,3.76,2)
-  const rim = new T.PointLight(0xb8d6ff,4.7,3.2,2)
-  const fill = new T.PointLight(0xffb967,4.2,3.3,2)
+  const key = new T.PointLight(0xfff1db,8.1,3.76,2)
+  const rim = new T.PointLight(0xb8d6ff,3.3,3.2,2)
+  const fill = new T.PointLight(0xffb967,3.5,3.3,2)
   key.position.set(.28,2.55,.29)
   rim.position.set(-1.52,2.28,-1.29)
   fill.position.set(1.67,2.19,1.3)
@@ -71,5 +71,5 @@ export function createStudio(scene:T.Scene) {
     resetTable()
     resetCeiling()
   }
-  return {seats,mirror,root,update}
+  return {seats,seats3d,mirror,root,update}
 }

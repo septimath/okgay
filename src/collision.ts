@@ -26,7 +26,8 @@ export function buildCollision(seats:Seat[],trees:Disk[]){
     }
     wall(1.2*side,3.11,1.2*side,4.85)
     wall(.59*side,4.85,1.2*side,4.85)
-    wall(2.35*side,-2.47,2.35*side,-7.15)
+    wall(2.35*side,-3.02,2.35*side,-7.15)
+    wall(2.35*side,-3.04,1.55*side,-3.04)
     wall(.59*side,-4.98,2.35*side,-4.98)
     wall(1.93*side,-3,1.93*side,-4.65,.38)
   }
@@ -62,5 +63,24 @@ export function buildCollision(seats:Seat[],trees:Disk[]){
       if(!blocked(u,v)){p.x=u;p.z=v;return}
     }
   }
-  return {doors,blocked,visible,slide}
+  // Reserve a path on one side of the chair. Ignore only the seat being moved.
+  function clearPath(points:Point[],exclude?:Seat){
+    for(let i=1;i<points.length;i++){
+      const a=points[i-1],b=points[i],n=Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/.035)
+      for(let j=1;j<=n;j++)if(blocked(a.x+(b.x-a.x)*j/n,a.z+(b.z-a.z)*j/n,.229,false,exclude))return false
+    }
+    return true
+  }
+  function seatingRoute(start:Point,s:Seat){
+    const c=Math.cos(s.yaw),b=Math.sin(s.yaw)
+    const sign=Math.sign((start.x-s.x)*c-(start.z-s.z)*b)||1
+    const out=(start.x-s.x)*b+(start.z-s.z)*c
+    for(const side of [sign,-sign]){
+      const offset=(u:number,v:number)=>({x:s.x+side*u*c+b*v,z:s.z-side*u*b+c*v})
+      const route=[{x:start.x,z:start.z},offset(.51,Math.min(.55,Math.max(.06,out))),offset(.47,.015),offset(.04,.01),s]
+      if(clearPath(route,s))return route
+    }
+    return null
+  }
+  return {doors,blocked,visible,slide,clearPath,seatingRoute}
 }

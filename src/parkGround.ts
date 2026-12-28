@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {surface as getMaterial} from './textures'
 
 const {min,max,abs,sin,cos,sqrt,hypot,floor,exp}=Math
 export function randomSource(seed:number){
@@ -40,57 +41,22 @@ function surface(x:number,z:number,d:number,w:number){
   const earth=slope+ravine+fade(5,23,r)*(.7*broad+.55*sin(.24*x-.09*z))+
     fade(18,41,r)*far+fade(25,65,r)*(2.4+1.5*broad)
   const close=fade(34,16,r)
-  const berm=exp(-((d-.25)**2)/.087)*(.119+.036*noise(4*x,4*z)+.045*noise(x,z))
+  const berm=exp(-((d-.25)**2)/.087)*(.14+.045*noise(4*x,4*z)+.045*noise(x,z))
   const loose=fade(-.18,.32,d)
   const snow=.105*loose+berm+noise(2*x,2*z)*(.008+.017*loose)*close+
     noise(.53*x,.53*z)*(.014+.056*loose)+noise(6*x,6*z)*.009*close
   return -.045+fade(0,1.23,w)*earth+fade(.13,.9,w)*snow
 }
 
-function wrap(t:T.Texture){
-  t.wrapS=t.wrapT=T.RepeatWrapping
-  t.magFilter=T.LinearFilter
-  t.minFilter=T.LinearMipmapLinearFilter
-  t.generateMipmaps=true
-  t.anisotropy=4
-  t.needsUpdate=true
-  return t
-}
-// Physical coverage 2.4 m, with separate small-scale normals and roughness in the green channel.
 export function materialMaps(bark=false){
-  const N=512, prng=randomSource(bark?157:558)
-  const data=new Uint8Array(4*N*N), albedo=new Uint8Array(4*N*N), normal=new Uint8Array(4*N*N)
-  const h=new Float32Array(N*N)
-  for(let k=0;k<N*N;k++){
-    const u=(k%N)/N,v=floor(k/N)/N
-    const fleck=prng(), f=noise(8*u,8*v,7), g=noise(32*u,32*v,31), q=noise(128*u,128*v,127)
-    const w=u+.012*f+.003*g
-    const groove=bark ? .65*noise(64*w,8*v,7)+.4*noise(128*w,32*v,31)+.24*noise(256*w,64*v,63) : 0
-    h[k]=bark ? .58*groove+.11*q+.08*fleck : .14*f+.09*g+.052*q+.042*fleck
-    const lum=bark ? min(255,max(38,177+105*groove+28*q+16*g+19*fleck)) : min(255,241+9*f+10*g+10*q+11*fleck)
-    const p=4*k
-    albedo[p]=albedo[p+1]=albedo[p+2]=lum
-    albedo[p+3]=255
-    data[p+1]=min(255,213+30*g+24*q+18*fleck)
-    data[p+3]=255
-  }
-  for(let k=0;k<N*N;k++){
-    const x=k%N, y=k-x, k4=k*4
-    const dx=h[y+((x-1)&511)]-h[y+((x+1)&511)]
-    const dy=h[(k-N)&262143]-h[(k+N)&262143]
-    const l=127/sqrt(.015+dx*dx+dy*dy)
-    normal[k4]=128+dx*l;normal[k4+1]=128+dy*l;normal[k4+2]=128+.122*l;normal[k4+3]=255
-  }
-  const map=wrap(new T.DataTexture(albedo,N,N))
-  map.colorSpace=T.SRGBColorSpace
-  return {map,normalMap:wrap(new T.DataTexture(normal,N,N)),roughnessMap:wrap(new T.DataTexture(data,N,N))}
+  return getMaterial(bark?'bark':'snow')
 }
 type Circle={x:number,z:number,r:number}
 export function createGround(group:T.Group,trunks:Circle[],lampLocations:number[][],night:{value:number}){
   // Nonuniform step outside the approach. All LODs share vertices at their boundaries.
   const coords:number[]=[0]
   for(let i=0;i<110;){
-    i+=i<10?.165:i<19?.32:i<39?.89:i<59?1.85:5
+    i+=i<10?.139:i<19?.193:i<39?.89:i<59?1.85:5
     coords.push(i);coords.unshift(-i)
   }
   const n=coords.length,m=n*n
@@ -105,7 +71,7 @@ export function createGround(group:T.Group,trunks:Circle[],lampLocations:number[
     const cloud=noise(.45*x,.45*z),grain=noise(5.3*x,5.3*z)
     const compact=fade(.15,-.13,d+.032*grain)
     const margin=exp(-((d+.02)**2)/.013)
-    const tint=(.94+.024*grain+.075*cloud-compact*(.285+.125*noise(2*x,2*z)+.07*grain)-.11*margin)*
+    const tint=(.94+.033*grain+.09*cloud-compact*(.358+.175*noise(2*x,2*z)+.092*grain)-.11*margin)*
       (.58+.42*fade(0,.77,w))
     rgb[k*3]=tint*(.92+.045*compact)
     rgb[k*3+1]=tint*(.965+.01*compact)
@@ -151,7 +117,7 @@ export function createGround(group:T.Group,trunks:Circle[],lampLocations:number[
     shader.vertexShader='attribute float glow; varying float reflectedLightLevel;\n'+shader.vertexShader.replace('#include <begin_vertex>',
       '#include <begin_vertex>\nreflectedLightLevel=glow;')
     shader.fragmentShader='uniform float night; varying float reflectedLightLevel;\n'+shader.fragmentShader.replace('#include <emissivemap_fragment>',
-      '#include <emissivemap_fragment>\n totalEmissiveRadiance += vec3(.94,.45,.145)*reflectedLightLevel*night*diffuseColor.rgb;')
+      '#include <emissivemap_fragment>\n totalEmissiveRadiance += vec3(1.13,.55,.21)*reflectedLightLevel*night*diffuseColor.rgb;')
   }
   const mesh=new T.Mesh(geo,mat)
   mesh.name='Снежный покров • колея и брустверы'

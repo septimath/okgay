@@ -1,6 +1,7 @@
 import * as T from 'three'
+import {surface} from './textures'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
-import { ball, box, cable, group, label, material, mesh, paint, ring, rod, tau, xyz, type V } from './studioMesh'
+import { batch, ball, box, cable, group, label, material, mesh, paint, ring, rod, tau, xyz, type V } from './studioMesh'
 
 const h = 0.76
 const lacquer = material(0x351a17, .24, .14)
@@ -176,17 +177,9 @@ function chair(g:T.Group, leather:T.Material, shadow:T.Material) {
   box(g,ebony,[.065,.024,.04],[.249,.274,-.016],.01)
 }
 
-export function buildTable(model:T.Group) {
+export function buildTable(model:T.Group,root:T.Group) {
   const shadow = softShadow()
-  const leather = material(0x26232b,.42,.08,paint(256,256,c=>{
-    for(let i=0;i<65536;i++){
-      const shade = 211+Math.round(37*(.5+.5*Math.sin(364*i)*Math.cos(i/9)))
-      c.fillStyle='rgb('+shade+','+shade+','+shade+')'
-      c.fillRect(i%256,i>>8,1,1)
-    }
-  }))
-  leather.bumpMap=leather.map
-  leather.bumpScale=.00045
+  const leather = new T.MeshStandardMaterial({color:0x27242a,roughness:.46,metalness:.04,...surface('seat'),normalScale:new T.Vector2(.29,.29)})
   label(model,shadow,2.84,2.84,[0,.006,0])
   rod(model, ebony,[0,.01,0],[0,.061,0],.533,64,.502)
   rod(model, lacquer,[0,.045,0],[0,.639,0],.414,64,.355)
@@ -203,13 +196,16 @@ export function buildTable(model:T.Group) {
   envelopes(model)
   spinner(model,shadow)
   const seats = []
+  const seats3d:T.Group[]=[]
   for(let i=0;i<6;i++) {
     const a = -(i+.5)*tau/6
     const [x,,z] = xyz(a,1.43,0)
     const yaw = a+.017*Math.cos(i*73)
     const id = 'hall_0'+(i+1)
     seats.push({id,x,z,yaw})
-    chair(group(model,[x,0,z],yaw),leather,shadow)
+    const seat=group(root,[x,0,z],yaw),frame=new T.Group()
+    chair(frame,leather,shadow)
+    batch(frame,seat);seats3d.push(seat)
     const pad = group(model,xyz(a,.82,h),.08*Math.cos(i*7)+a)
     box(pad,ivory,[.217,.008,.148],[0,.0042,0])
     box(pad,stationery,[.214,.001,.147],[0,.009,0])
@@ -220,5 +216,5 @@ export function buildTable(model:T.Group) {
     rod(pen,brass,[0,0,-.026],[0,0,-.021],.0053)
     box(pen,steel,[.003,.003,.037],[0,.005,-.054])
   }
-  return seats
+  return {seats,seats3d}
 }
