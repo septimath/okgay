@@ -177,6 +177,23 @@ function build(ctx:AudioContext){
     grain(effects,.19,.364,.109,490+36*rnd(),10,.05)
     tap(effects,.238,.24,.031,96,73)
   }
+  function spin(){
+    const bus=space(0,.95,0,4.85)
+    grain(bus,.098,.124,.098,1520,1.05)
+    tap(bus,.148,.08,.031,356,124)
+    const f=filter('bandpass',1750,2.1)
+    const d=ctx.currentTime
+    f.frequency.setValueAtTime(723,d)
+    f.frequency.linearRampToValueAtTime(2340,d+.39)
+    f.frequency.exponentialRampToValueAtTime(304,d+4.37)
+    const src=hissing(),gain=ctx.createGain()
+    gain.gain.setValueAtTime(0,d)
+    gain.gain.linearRampToValueAtTime(.091,d+.39)
+    gain.gain.linearRampToValueAtTime(0,d+4.38)
+    src.connect(f).connect(gain).connect(bus)
+    src.start(d);src.stop(d+4.48)
+    tap(bus,4.42,.093,.012,297,153)
+  }
   function gong(){
     const bus=space(2.853,1.17,0,8.6,true)
     const n=ctx.createBufferSource()
@@ -210,7 +227,7 @@ function build(ctx:AudioContext){
       }else position(b)
     }
   }
-  return {step,door,seat,gong,update}
+  return {step,door,seat,gong,spin,update}
 }
 
 export function createAudio(){
@@ -228,6 +245,7 @@ export function createAudio(){
     door:(x:number,z:number)=>engine?.door(x,z),
     seat:()=>engine?.seat(),
     gong:()=>engine?.gong(),
+    spin:()=>engine?.spin(),
     update:(...args:Parameters<ReturnType<typeof build>['update']>)=>engine?.update(...args)
   }
 }

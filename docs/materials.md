@@ -4,6 +4,15 @@
 
 Модуль `src/textures.ts` раздельно подготавливает карту цвета в sRGB, нормали по локальной разности высот и коэффициенты шероховатости в линейном пространстве. Это художественное приближение свойств поверхности, без физического сканирования. Бумага, маркировка, силуэты побегов, блики и отпечатки создаются в коде.
 
+## Персонаж
+
+Для вымышленного взрослого посетителя использована часть [данных MakeHuman](https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data) под [CC0](https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.md). Среди авторов данных MakeHuman — Data Collection AB, Joel Palmius, Jonas Hauquier и Manuel Bastioni. Код приложения MakeHuman в проект не входит.
+
+- `portrait.bin` содержит только сетки головы и глаз из `3dobjs/base.obj` и `eyes/high-poly`. Возрастные формы мужской головы young и old смешаны в пропорции 82 к 18. Координаты и развёртка упакованы с 16-битной точностью.
+- `eyes.webp` подготовлен из `eyes/materials/brown_eye.png`. Проекция радужки, блики и анимация взгляда выполнены в `src/portrait.ts`.
+- `face.webp` основан на фрагменте [Light Skin Male Freckles, Margaret Toigo, CC0](https://static.makehumancommunity.org/assets/assetpacks/skins02.html). Добавлены румянец, тени у век, брови, усы и щетина. Мимика реализована двумя деформациями сетки.
+- Пальто, шарф, шапка, перчатки и обувь формируются в коде. Анимации ходьбы, посадки, движения рук и головы процедурные.
+
 ## Запросы для генерации
 
 ### [bark.webp](../src/textures/bark.webp)

@@ -116,14 +116,14 @@ export function climate(scene:T.Scene,renderer:T.WebGLRenderer,lamps:T.Vector3[]
     sky.strength.value=(1-a.night)*(1-a.cloud)
     dome.position.copy(camera.position)
     color(hemi.color,3)
-    hemi.intensity=value(5)+a.cloud*.23
+    hemi.intensity=lerp(value(5)+a.cloud*.18,.46,a.indoor)
     sun.position.copy(sky.sunDir.value).multiplyScalar(47)
     sun.color.setHex(0xffd4a3).lerp(temp.setHex(0x6196ff),a.night)
-    sun.intensity=value(4)*(1-a.cloud*.74)
-    scene.environmentIntensity=.32*a.indoor+(.2-.17*a.night)*(1-a.indoor)
+    sun.intensity=value(4)*(1-a.cloud*.74)*(1-.92*a.indoor)
+    scene.environmentIntensity=.88*a.indoor+(.2-.17*a.night)*(1-a.indoor)
     fog.color.copy(sky.edge.value).lerp(sky.zenith.value,.54+.35*a.night)
-    fog.density=.017+.031*a.fog+.011*a.snow
-    renderer.toneMappingExposure=(1.18+.18*a.night-.1*a.indoor)*s.brightness*.01
+    fog.density=(.017+.031*a.fog+.011*a.snow)*(1-.64*a.indoor)
+    renderer.toneMappingExposure=(.99+.08*a.night-.08*a.indoor)*s.brightness*.01
     const u=snow.uniforms
     u.eye.value.copy(camera.position);u.night.value=a.night;u.pixels.value=renderer.domElement.height
     snow.flakes.visible=visible;snow.update(dt,a.snow,a.wind,s.quality,a.azimuth*pi/180)
