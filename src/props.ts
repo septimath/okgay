@@ -80,7 +80,9 @@ export function buildOffice(scene:T.Scene){
   cyl(desk,pad,-.631,1.49,-.06,.066,.136,.144)
   cyl(desk,glow(0xffedbd),-.631,1.421,-.06,.133,.008)
   bake(desk)
-  place(p,new T.PointLight(0xffd296,1.85,2.33,1.55),-.585,1.346,-.01)
+  // Light count stays constant when the closed room is culled.
+  const deskLight=place(p,new T.PointLight(0xffd296,1.85,2.33,1.55),-.585,1.346,-.01)
+  scene.attach(deskLight)
   const chair=group(room,officeSeat.x,0,officeSeat.z)
   box(chair,leather,0,.412,0,.506,.096,.484,.046)
   box(chair,leather,0,.737,.222,.481,.568,.092,.044).rotation.x=.108

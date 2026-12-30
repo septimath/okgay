@@ -261,6 +261,10 @@ function boot(){
    }
    studio.root.visible=inside||doors[1].t>0||doors[2].t>0
    gong.base.visible=studio.root.visible
+   const enclosed=studioView&&doors[1].t===0&&doors[2].t===0
+   house.outer.visible=!enclosed
+   office.room.visible=!enclosed
+   doors[0].p.visible=doors[3].p.visible=!enclosed
    park.root.visible=exterior
    weather.update(camera,dt,inside,exterior,ui.paused)
    const w=weather.state

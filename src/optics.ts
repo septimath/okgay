@@ -48,15 +48,17 @@ export function createOptics(renderer:T.WebGLRenderer) {
       if(center>18.)return 1.;
       float sum=0.;
       float radius=max(.001,min(.033,.03/center));
+      float count=quality>1.?7.:4.;
       for(int i=0;i<7;i++){
+        if(float(i)>=count)break;
         float a=float(i)*2.39996;
-        vec2 offset=vec2(cos(a)*pixel.x/pixel.y,sin(a))*radius*(.19+float(i)*.132);
+        vec2 offset=vec2(cos(a)*pixel.x/pixel.y,sin(a))*radius*(.17+.82*float(i)/(count-1.));
         float a0=center-distanceAt(coord+offset);
         float a1=center-distanceAt(coord-offset);
         float edge=smoothstep(.0015,.018,a0+a1);
         sum+=edge*(horizon(a0,center)+horizon(a1,center));
       }
-      return max(.46,1.-.084*sum);
+      return max(.46,1.-.588*sum/count);
     }
     vec3 halo(float level){
       vec2 t=pixel*exp2(level)*2.8;

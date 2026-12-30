@@ -43,4 +43,4 @@ npm run preview
 
 Это свободная прогулка с одним персонажем. Волчок останавливается на одном из секторов. Экраны над ним показывают статичные нули. Игровых раундов и подсчёта очков нет.
 
-[Материалы и лицензии](docs/materials.md) · [План](docs/plan.svg) · [Карта источников](docs/references.md) · [Парк](docs/park.md) · [Фасад](docs/exterior.md) · [Студия](docs/studio.md)
+[Проверки и производительность](docs/testing.md) · [Материалы и лицензии](docs/materials.md) · [План](docs/plan.svg) · [Карта источников](docs/references.md) · [Парк](docs/park.md) · [Фасад](docs/exterior.md) · [Студия](docs/studio.md)

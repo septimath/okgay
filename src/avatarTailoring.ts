@@ -150,10 +150,10 @@ export function winterCoat(g:T.Group){
     box(pocket,fur,0,0,0,.037,.147,.018,.007)
     box(pocket,trim,0,0,-.009,.026,.143,.012,.004)
     line(pocket,wool,.0016,[0,-.064,-.015],[0,0,-.016],[0,.064,-.015])
-    const flap=group(collar,.095*s,.408,-.137)
+    const flap=group(collar,.093*s,.393,-.132)
     flap.rotation.set(.062,-s*.4,-s*.44)
-    box(flap,trim,0,0,0,.069,.17,.019,.006)
-    line(flap,wool,.0017,[s*.027,-.071,-.008],[s*.027,0,-.009],[s*.027,.076,-.008])
+    box(flap,trim,0,0,0,.063,.154,.016,.007)
+    line(flap,wool,.0017,[s*.027,-.071,-.008],[s*.027,0,-.009],[s*.027,.071,-.008])
   }
   tailor(g,trim,[[-.234,.227,.167],[-.231,.227,.167]],48,creases)
   line(g,trim,.003,[.017,-.237,-.171],[.016,-.119,-.156],[.017,-.02,-.142],[.015,.12,-.138],[.017,.215,-.131],[.018,.39,-.151])
@@ -205,20 +205,14 @@ export function winterCoat(g:T.Group){
 }
 
 export function portrait(g:T.Group){
-  const skin=mat(0xc98c72,.75),stubble=mat(0x422f24,.8),hair=mat(0x251c18,.82)
+  const skin=mat(0xb67c67,.81),stubble=mat(0x422f24,.8),hair=mat(0x251c18,.82)
   tailor(g,skin,[[-.194,.074,.073,.024],[-.137,.062,.069,.019],[-.105,.059,.063,.016],[-.072,.051,.056,.012]],32)
-  for(const s of [-1,1]){
-    for(let k=0;k<9;k++){
-      const x=(.078+.003*Math.sin(k*18))*s
-      line(g,k%3?hair:stubble,.0015,[s*.074,.029,-.046+k*.0019],[x,.007,-.032+k*.0014],[x*.966,-.025+.008*Math.cos(3*k),-.025+k*.0009])
-    }
-  }
   // Nape and irregular tapered locks below the brim.
-  tailor(g,hair,[[-.086,.046,.034,.039],[-.052,.066,.04,.052],[-.014,.084,.06,.042],[.036,.08,.062,.04]],32)
-  for(let i=-14;i<=14;i++){
+  tailor(g,hair,[[-.086,.046,.034,.039],[-.052,.066,.04,.052],[-.014,.075,.054,.049],[.036,.075,.059,.044]],32)
+  for(let i=-11;i<=11;i++){
     const a=i*.111,b=a+.08,c=b-.05*Math.sin(i*23)
-    line(g,i%4?hair:stubble,.0045,[.082*Math.sin(a),.03,.105*Math.cos(a)],
-      [.082*Math.sin(b),-.013,.102*Math.cos(b)+.003],
+    line(g,i%4?hair:stubble,.0045,[.078*Math.sin(a),.03,.104*Math.cos(a)+.006],
+      [.076*Math.sin(b),-.013,.099*Math.cos(b)+.011],
       [.067*Math.sin(c),-.081+.048*Math.abs(Math.sin(a))+.006*Math.sin(i*4),.054*Math.cos(c)+.022])
   }
   const cap:Drape=(a,y,w,d)=>{

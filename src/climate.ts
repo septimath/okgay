@@ -88,7 +88,7 @@ export function climate(scene:T.Scene,renderer:T.WebGLRenderer,lamps:T.Vector3[]
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`}))
-  dome.renderOrder=-99;scene.add(dome)
+  dome.renderOrder=99;scene.add(dome)
   const fog=new T.FogExp2(0x7989aa,.023);scene.fog=fog
   const snow=particles(scene,lamps)
   const state={wind:s.wind*.01,snow:s.snow*.01,fog:s.fog*.01,cloud:s.cloud*.01,night:1,minute:s.minute,indoor:0,azimuth:s.azimuth}
@@ -114,7 +114,11 @@ export function climate(scene:T.Scene,renderer:T.WebGLRenderer,lamps:T.Vector3[]
     const az=(a.minute-740)/1440*pi*2
     sky.sunDir.value.set(Math.sin(az),.09+.29*Math.max(0,Math.cos(az*2)),Math.cos(az)).normalize()
     sky.strength.value=(1-a.night)*(1-a.cloud)
+    dome.visible=visible
     dome.position.copy(camera.position)
+    // Preserve the last sun depth map through enclosed shots.
+    if(visible&&!sun.shadow.autoUpdate){sun.shadow.needsUpdate=true;shadowAge=99}
+    sun.shadow.autoUpdate=visible
     color(hemi.color,3)
     hemi.intensity=lerp(value(5)+a.cloud*.18,.46,a.indoor)
     sun.position.copy(sky.sunDir.value).multiplyScalar(47)

@@ -90,7 +90,10 @@ export function workshop(scene:T.Scene) {
   function wire(color:number, path:Point[],r:number,finish:Finish='metal',steps=18) {
     add(new T.TubeGeometry(new T.CatmullRomCurve3(path.map(v)),steps,r,6,false),color,finish)
   }
-  function flush(label:string) {
+  const outside=new T.Group()
+  outside.name='Наружная отделка и пристройки'
+  scene.add(outside)
+  function flush(label:string, zone:'shell'|'wing'|'interior'='interior') {
     for(const [key,b] of groups) {
       const geo=new T.BufferGeometry()
       geo.setIndex(b.index)
@@ -99,10 +102,14 @@ export function workshop(scene:T.Scene) {
       const mesh=new T.Mesh(geo,materials[key])
       mesh.name=label+' / '+key
       mesh.receiveShadow=mesh.castShadow=!['glass','bulb','screen'].includes(key)
-      scene.add(mesh)
+      const hidden=zone==='wing'||(zone==='shell'&&key!=='fabric')
+      // The inside wall, floor and ceiling remain in both mirror passes.
+      if(zone==='shell'&&key==='fabric')mesh.renderOrder=12
+      if(hidden)outside.add(mesh)
+      else scene.add(mesh)
     }
     groups.clear()
   }
-  return {add,box,rod,oval,wire,flush,materials}
+  return {add,box,rod,oval,wire,flush,materials,outside}
 }
 export type Workshop=ReturnType<typeof workshop>

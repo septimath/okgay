@@ -117,6 +117,38 @@ export function features(g:T.Group){
       for(let j=0;j<3;j++)tone.push(l,l*.52,l*.32)
     }
   }
+  // Sparse short hairs follow the head mesh. Sample triangles by area so
+  // density stays even across both highly tessellated lips and broad cheeks.
+  const index=faceShape.index!,va=new T.Vector3(),vb=va.clone(),vc=va.clone()
+  const root=va.clone(),normal=va.clone(),across=va.clone(),down=new T.Vector3(0,-1,0)
+  for(let i=0;i<index.count;i+=3){
+    va.fromBufferAttribute(attr,index.getX(i))
+    vb.fromBufferAttribute(attr,index.getX(i+1)).sub(va)
+    vc.fromBufferAttribute(attr,index.getX(i+2)).sub(va)
+    normal.crossVectors(vb,vc)
+    const count=Math.floor(normal.length()*340000+random())
+    normal.normalize()
+    across.crossVectors(normal,down).normalize()
+    for(let j=0;j<count;j++){
+      const r=Math.sqrt(random()),f=random()
+      root.copy(va).addScaledVector(vb,r*f).addScaledVector(vc,r*(1-f))
+      const {y,z}=root,x=Math.abs(root.x)
+      if(y>.032||z>-.008||Math.abs(normal.y)>.97)continue
+      const temple=smoothstep(x,.059,.074)*smoothstep(-z,.009,.017)*(1-smoothstep(-z,.023+y*.25,.034+y*.23))*smoothstep(y,-.039,-.013)
+      const jaw=(1-smoothstep(y,-.096+9*x*x,-.079+11.1*x*x))*smoothstep(-z,.01,.044)
+      const whiskers=(1-smoothstep(x,.015,.031))*(1-smoothstep(Math.abs(y+.062+10*x*x),.002,.0055))*smoothstep(-z,.071,.084)
+      const density=Math.max(temple,jaw*.7,whiskers*.74)
+      if(density<random())continue
+      const length=(.00035+random()*.00125)*(1+temple*1.94)
+      const w=.000055+.000077*random()
+      const side=(random()-.5)*length*.45
+      const dx=across.x*w,dz=across.z*w
+      verts.push(root.x-dx,y,z-dz,root.x+dx,y,z+dz,
+        root.x+normal.x*length*.51+across.x*side,y-length+normal.y*length*.38,z+normal.z*length*.53+across.z*side)
+      const level=.015+.075*random()**2
+      for(let j=0;j<3;j++)tone.push(level,level*.58,level*.4)
+    }
+  }
   const strands=new T.BufferGeometry()
   strands.setAttribute('position',new T.Float32BufferAttribute(verts,3))
   strands.setAttribute('color',new T.Float32BufferAttribute(tone,3))

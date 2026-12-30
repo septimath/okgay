@@ -135,7 +135,7 @@ function rotunda(w:Workshop) {
   w.oval(brass,0,5.592,0,.042,.061,.042)
   w.rod(0x272329,[0,3.52,0],[0,3.66,0],3.34,'fabric',144)
   w.rod(0x514451,[0,-.176,0],[0,0,0],3.37,'fabric',144)
-  w.flush('Павильон')
+  w.flush('Павильон','shell')
 }
 
 
@@ -221,7 +221,7 @@ function entrance(w:Workshop) {
     rod(0xdfeeff,[x,3.137,5.054],[x,3.02+Math.cos(54*x)*.06,5.054],.015,'glass',7,.0016)
   box(0x664f3c,0,2.541,4.155,.496,.046,.312,'enamel')
   box(0xffd5ac,0,2.516,4.155,.45,.023,.256,'bulb')
-  w.flush('Тамбур')
+  w.flush('Тамбур','wing')
 }
 
 function annex(w:Workshop) {
@@ -292,7 +292,7 @@ function annex(w:Workshop) {
   for(const x of [-1.332,-1.475])
     rod(iron,[x,.121,-7.277],[x,.86,-7.277],.036)
   w.wire(iron,[[-1.416,1.44,-7.277],[-1.416,2.246,-7.277],[-1.348,2.337,-7.277],[-.08,2.337,-7.277],[0,2.222,-7.277]],.014,'enamel')
-  w.flush('Пристройка')
+  w.flush('Пристройка','wing')
 }
 
 
@@ -326,14 +326,14 @@ export function createHouse(scene:T.Scene) {
     const lamp=new T.Sprite(halo)
     lamp.position.set(s*1.024,1.961,5.2)
     lamp.scale.setScalar(1.47)
-    scene.add(lamp)
+    w.outside.add(lamp)
   }
   const patch=new T.MeshBasicMaterial({
     map:texture,blending:T.AdditiveBlending,transparent:true,depthWrite:false,toneMapped:false
   })
   const spill=new T.Mesh(new T.PlaneGeometry(1,1),patch)
   spill.rotation.x=-half
-  scene.add(spill)
+  w.outside.add(spill)
   function update(night:number, open:number) {
     outside.intensity=2.35+night*6.7
     w.materials.bulb.color.setScalar(.68+night*.49)
@@ -344,6 +344,6 @@ export function createHouse(scene:T.Scene) {
     patch.opacity=open*(.26+.15*night)
   }
   update(1,0)
-  return {update}
+  return {update,outer:w.outside}
 }
 
